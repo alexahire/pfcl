@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-inter {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@keyframes roach-leg-wiggle-a {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes roach-leg-wiggle-b {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes roach-antenna-twitch {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.roach-leg-a {
+  transform-origin: center;
+  animation: roach-leg-wiggle-a 0.16s infinite ease-in-out;
+}
+
+.roach-leg-b {
+  transform-origin: center;
+  animation: roach-leg-wiggle-b 0.16s infinite ease-in-out;
+}
+
+.roach-antenna-left {
+  transform-origin: 36px 22px;
+  animation: roach-antenna-twitch 0.45s infinite ease-in-out;
+}
+
+.roach-antenna-right {
+  transform-origin: 44px 22px;
+  animation: roach-antenna-twitch 0.45s infinite ease-in-out reverse;
+}
