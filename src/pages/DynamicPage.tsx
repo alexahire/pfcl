@@ -107,6 +107,10 @@ function InspectionFormBlock({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      `Hello! I need ${form.service} in ${form.city || "my area"}. Name: ${form.name}, Phone: ${form.phone}, Property: ${form.propertyType}. ${form.message}`
+    )}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const whatsappText = encodeURIComponent(

@@ -95,7 +95,7 @@ export default function BlogPost() {
 
       {/* Article Header */}
       <header className="bg-gradient-to-b from-green-50 via-white to-white border-b border-green-100 py-7 sm:py-10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/blog"
             className="inline-flex items-center gap-2 text-green-700 hover:text-green-800 font-bold text-sm mb-4"
@@ -137,9 +137,11 @@ export default function BlogPost() {
         </div>
       </header>
 
-      {/* Main Article Body */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div className="rounded-2xl overflow-hidden shadow-lg mb-8 border border-gray-200 bg-white">
+      {/* Main Article Body + Sticky Sidebar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-8 min-w-0">
+            <div className="rounded-2xl overflow-hidden shadow-lg mb-8 border border-gray-200 bg-white">
           <img
             src={post.featuredImage}
             alt={post.featuredImageAlt || post.title}
@@ -186,6 +188,32 @@ export default function BlogPost() {
               )}
             </section>
           ))}
+        </div>
+
+        {/* Google E-E-A-T Author Box */}
+        <div className="mt-8 bg-white rounded-3xl p-6 sm:p-7 border border-green-200/80 shadow-sm flex flex-col sm:flex-row items-start gap-5">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-700 to-emerald-600 text-white flex items-center justify-center font-black text-2xl flex-shrink-0 shadow-md">
+            {(post.authorName || "P").charAt(0).toUpperCase()}
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <span className="text-xs font-black uppercase tracking-wider text-green-700 bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full">
+                Verified Author
+              </span>
+              <span className="text-xs text-gray-500 font-medium">
+                {post.authorRole || "Certified Pest Control Specialist"}
+              </span>
+            </div>
+            <h3 className="text-lg font-black text-gray-900">
+              {post.authorName || "PCFL Expert Team"}
+            </h3>
+            <p className="text-sm text-gray-600 leading-relaxed mt-1.5">
+              Government-authorized &amp; GeM-registered pest management specialists at{" "}
+              <span className="font-semibold text-gray-800">{settings.brandName}</span>.
+              Sharing field-tested termite, cockroach, rodent, and commercial fumigation
+              guides for homes and businesses across Madhya Pradesh &amp; Odisha.
+            </p>
+          </div>
         </div>
 
         {/* Inline CTA Card */}
@@ -257,6 +285,96 @@ export default function BlogPost() {
             </div>
           </div>
         )}
+          </div>
+
+          {/* Sticky Sidebar */}
+          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+            {/* Recent Posts */}
+            <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
+              <h3 className="text-lg font-black text-gray-900 mb-4 flex items-center gap-2">
+                <span className="w-2 h-5 bg-green-700 rounded-full inline-block" />
+                Recent Posts
+              </h3>
+              <div className="space-y-4">
+                {data.posts
+                  .filter((p) => p.status === "published" && p.slug !== slug)
+                  .slice(0, 5)
+                  .map((recent) => (
+                    <Link
+                      key={recent.id}
+                      to={`/blog/${recent.slug}`}
+                      className="group flex items-start gap-3 pb-3.5 border-b border-gray-100 last:border-0 last:pb-0"
+                    >
+                      <img
+                        src={recent.featuredImage}
+                        alt={recent.title}
+                        className="w-16 h-14 rounded-xl object-cover flex-shrink-0 border border-gray-100"
+                      />
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-bold text-green-700 block">
+                          {formatDate(recent.publishedAt)}
+                        </span>
+                        <h4 className="text-sm font-bold text-gray-900 group-hover:text-green-700 line-clamp-2 leading-snug mt-0.5">
+                          {recent.title}
+                        </h4>
+                      </div>
+                    </Link>
+                  ))}
+              </div>
+            </div>
+
+            {/* Sidebar Free Inspection CTA */}
+            <div
+              className="rounded-3xl p-6 text-white shadow-lg"
+              style={{ background: "linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)" }}
+            >
+              <div className="inline-flex items-center gap-1.5 text-yellow-300 text-xs font-bold uppercase tracking-wider mb-2">
+                <Shield size={14} /> Free Site Inspection
+              </div>
+              <h3 className="text-xl font-black mb-2">
+                Need Pest Control Today?
+              </h3>
+              <p className="text-green-100 text-sm mb-4">
+                Same-day safe, odorless &amp; lab-tested treatment for homes, offices &amp; warehouses.
+              </p>
+              <div className="space-y-2.5">
+                <a
+                  href={`tel:${settings.phone}`}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-green-950 font-black px-4 py-3 rounded-xl text-sm shadow"
+                >
+                  <Phone size={16} /> Call {settings.phone}
+                </a>
+                <Link
+                  to="/contact"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2.5 rounded-xl text-sm border border-white/25"
+                >
+                  Book Free Inspection
+                </Link>
+              </div>
+            </div>
+
+            {/* Service Areas */}
+            <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
+              <h3 className="text-base font-black text-gray-900 mb-3">
+                Popular Service Locations
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {data.pages
+                  .filter((p) => p.status === "published" && p.pageType === "location")
+                  .slice(0, 8)
+                  .map((loc) => (
+                    <Link
+                      key={loc.id}
+                      to={`/${loc.slug}`}
+                      className="text-xs font-bold text-green-800 bg-green-50 hover:bg-green-100 border border-green-200 px-3 py-1.5 rounded-full transition-colors"
+                    >
+                      {loc.cityName || loc.navLabel}
+                    </Link>
+                  ))}
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </motion.article>
   );

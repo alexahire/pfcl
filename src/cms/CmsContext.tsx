@@ -148,8 +148,24 @@ export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           siteSettings: cloud.siteSettings
             ? { ...INITIAL_CMS_DATA.siteSettings, ...cloud.siteSettings }
             : prev.siteSettings,
-          pages: cloud.pages.length > 0 ? cloud.pages : prev.pages,
-          posts: cloud.posts.length > 0 ? cloud.posts : prev.posts,
+          pages:
+            cloud.pages.length > 0
+              ? [
+                  ...cloud.pages,
+                  ...INITIAL_CMS_DATA.pages.filter(
+                    (sp) => !cloud.pages.some((cp) => cp.slug === sp.slug)
+                  ),
+                ]
+              : prev.pages,
+          posts:
+            cloud.posts.length > 0
+              ? [
+                  ...cloud.posts,
+                  ...INITIAL_CMS_DATA.posts.filter(
+                    (sp) => !cloud.posts.some((cp) => cp.slug === sp.slug)
+                  ),
+                ]
+              : prev.posts,
         }));
       }
       setSyncError(null);
