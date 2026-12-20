@@ -3,6 +3,7 @@ import { Save, Plus, Trash2, Image as ImageIcon } from "lucide-react";
 import { useCms } from "@/cms/CmsContext";
 import type { CmsHomePage } from "@/cms/types";
 import MediaPickerModal from "./MediaPickerModal";
+import CommaListInput from "./CommaListInput";
 
 export default function AdminHomeEditor({ onSaved }: { onSaved: (msg: string) => void }) {
   const { data, updateHomePage } = useCms();
@@ -587,18 +588,9 @@ export default function AdminHomeEditor({ onSaved }: { onSaved: (msg: string) =>
                 className="px-3 py-2 border border-gray-300 rounded-xl text-sm"
                 placeholder="Areas Heading"
               />
-              <input
-                type="text"
-                value={form.areasList.join(", ")}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    areasList: e.target.value
-                      .split(",")
-                      .map((s) => s.trim())
-                      .filter(Boolean),
-                  })
-                }
+              <CommaListInput
+                value={form.areasList}
+                onChange={(areasList) => setForm({ ...form, areasList })}
                 className="px-3 py-2 border border-gray-300 rounded-xl text-sm"
                 placeholder="Comma separated cities"
               />
@@ -618,7 +610,7 @@ export default function AdminHomeEditor({ onSaved }: { onSaved: (msg: string) =>
                       {
                         id: `rev-${Date.now()}`,
                         name: "New Customer",
-                        city: "Bhubaneswar",
+                        city: "Dewas",
                         rating: 5,
                         text: "Great pest control service!",
                       },

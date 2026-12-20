@@ -91,7 +91,7 @@ function createFullTemplatePage(isLocation: boolean, existingCount: number): Cms
 
 export default function AdminPagesEditor({ onSaved }: { onSaved: (msg: string) => void }) {
   const { data, upsertPage, deletePage, togglePageStatus } = useCms();
-  const [filter, setFilter] = useState<"all" | "published" | "draft" | "mp" | "odisha">("all");
+  const [filter, setFilter] = useState<"all" | "published" | "draft" | "mp">("all");
   const [editing, setEditing] = useState<CmsPage | null>(null);
   const [picker, setPicker] = useState<{
     sectionIndex: number;
@@ -103,7 +103,6 @@ export default function AdminPagesEditor({ onSaved }: { onSaved: (msg: string) =
     if (filter === "published") return p.status === "published";
     if (filter === "draft") return p.status === "draft";
     if (filter === "mp") return p.stateName?.toLowerCase() === "madhya pradesh";
-    if (filter === "odisha") return p.stateName?.toLowerCase() === "odisha";
     return true;
   });
 
@@ -376,7 +375,7 @@ export default function AdminPagesEditor({ onSaved }: { onSaved: (msg: string) =
                 type="text"
                 value={editing.stateName || ""}
                 onChange={(e) => setEditing({ ...editing, stateName: e.target.value })}
-                placeholder="Madhya Pradesh or Odisha"
+                placeholder="Madhya Pradesh"
                 className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm"
               />
             </div>
@@ -1288,7 +1287,7 @@ export default function AdminPagesEditor({ onSaved }: { onSaved: (msg: string) =
             Location &amp; Dynamic Pages ({data.pages.length})
           </h2>
           <p className="text-xs text-gray-500">
-            All MP (Dewas, Indore, Bhopal, Ujjain + 8 drafts) &amp; Odisha city pages are fully editable here. Every new page includes Hero, Overview, Service Cards, Split, FAQ, Inspection Form &amp; CTA.
+            All Madhya Pradesh city pages (Dewas, Indore, Bhopal, Ujjain, Shajapur published + draft cities) are fully editable here. Every new page includes Hero, Overview, Service Cards, Split, FAQ, Inspection Form &amp; CTA.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -1324,10 +1323,6 @@ export default function AdminPagesEditor({ onSaved }: { onSaved: (msg: string) =
           {
             id: "mp",
             label: `Madhya Pradesh (${data.pages.filter((p) => p.stateName?.toLowerCase() === "madhya pradesh").length})`,
-          },
-          {
-            id: "odisha",
-            label: `Odisha (${data.pages.filter((p) => p.stateName?.toLowerCase() === "odisha").length})`,
           },
         ].map((tab) => (
           <button

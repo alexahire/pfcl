@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Save, KeyRound, Download, Upload, RotateCcw } from "lucide-react";
+import { Save, KeyRound, Download, Upload, RotateCcw, Eye, EyeOff } from "lucide-react";
 import { useCms } from "@/cms/CmsContext";
 import type { CmsSiteSettings } from "@/cms/types";
+import CommaListInput from "./CommaListInput";
 
 export default function AdminSettingsEditor({ onSaved }: { onSaved: (msg: string) => void }) {
   const {
@@ -17,6 +18,7 @@ export default function AdminSettingsEditor({ onSaved }: { onSaved: (msg: string
   );
   const [loginId, setLoginId] = useState(data.adminCredentials.loginId);
   const [password, setPassword] = useState(data.adminCredentials.password);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSaveSettings = (e: React.FormEvent) => {
     e.preventDefault();
@@ -164,18 +166,9 @@ export default function AdminSettingsEditor({ onSaved }: { onSaved: (msg: string
           <label className="block text-xs font-bold text-gray-700 mb-1">
             Footer Areas Served (comma separated)
           </label>
-          <input
-            type="text"
-            value={settings.areasServed.join(", ")}
-            onChange={(e) =>
-              setSettings({
-                ...settings,
-                areasServed: e.target.value
-                  .split(",")
-                  .map((s) => s.trim())
-                  .filter(Boolean),
-              })
-            }
+          <CommaListInput
+            value={settings.areasServed}
+            onChange={(areasServed) => setSettings({ ...settings, areasServed })}
             className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm"
           />
         </div>
@@ -317,12 +310,23 @@ export default function AdminSettingsEditor({ onSaved }: { onSaved: (msg: string
             <label className="block text-xs font-bold text-gray-700 mb-1">
               New Password
             </label>
-            <input
-              type="text"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="new-password"
+                className="w-full px-3.5 py-2.5 pr-10 border border-gray-300 rounded-xl text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800"
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
           </div>
           <button
             type="submit"
