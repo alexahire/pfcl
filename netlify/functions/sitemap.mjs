@@ -13,10 +13,19 @@ const FALLBACK_PUBLISHED_SLUGS = [
   "termite-control-indore",
   "pest-control-bhopal",
   "pest-control-ujjain",
+  "pest-control-shajapur",
+];
+
+// PCFL serves Madhya Pradesh only. These removed city slugs must never
+// appear in the sitemap, even if a stale database row says "published".
+const REMOVED_SLUGS = new Set([
   "pest-control-bhubaneswar",
   "pest-control-cuttack",
   "pest-control-rourkela",
-];
+  "pest-control-puri",
+  "pest-control-sambalpur",
+  "pest-control-berhampur",
+]);
 
 function escapeXml(str) {
   return String(str)
@@ -66,7 +75,7 @@ export async function handler() {
         if (Array.isArray(pages) && pages.length > 0) {
           fetchedFromDb = true;
           for (const p of pages) {
-            if (!p.slug) continue;
+            if (!p.slug || REMOVED_SLUGS.has(p.slug)) continue;
             urls.push({
               loc: `${SITE_ORIGIN}/${p.slug}`,
               changefreq: "weekly",
