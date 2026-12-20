@@ -25,7 +25,7 @@ export default function GoogleMapStrip() {
                 Pest Control &amp; Fumigation Lab
               </h2>
               <p className="text-green-200 text-sm leading-relaxed mb-6">
-                Visit our registered head office or book doorstep pest control inspection across Madhya Pradesh &amp; Odisha.
+                Visit our registered head office or book doorstep pest control inspection across Madhya Pradesh.
               </p>
 
               <div className="space-y-3 text-sm text-green-100">

@@ -125,16 +125,11 @@ const HeroSlider: React.FC<HeroSliderProps> = ({
                                             : "translate-y-8 opacity-0"
                                         }`}
                                 >
-                                    {/* Title — first slide gets <h1>, rest get <h2> */}
-                                    {index === 0 ? (
-                                        <h1 className="mb-4 whitespace-pre-line text-4xl font-black leading-tight sm:text-5xl lg:text-6xl drop-shadow-lg">
-                                            {slide.title}
-                                        </h1>
-                                    ) : (
-                                        <h2 className="mb-4 whitespace-pre-line text-4xl font-black leading-tight sm:text-5xl lg:text-6xl drop-shadow-lg">
-                                            {slide.title}
-                                        </h2>
-                                    )}
+                                    {/* Slide titles are <h2>: the homepage has exactly
+                                        one H1 (the main hero heading in Home). */}
+                                    <h2 className="mb-4 whitespace-pre-line text-4xl font-black leading-tight sm:text-5xl lg:text-6xl drop-shadow-lg">
+                                        {slide.title}
+                                    </h2>
 
                                     <p className="mb-8 max-w-xl text-base text-gray-100 sm:text-lg drop-shadow">
                                         {slide.description}

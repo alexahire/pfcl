@@ -185,7 +185,7 @@ export default function Footer() {
             {extraAreasText && (
               <p className="text-xs text-green-300/80 leading-relaxed bg-green-900/50 border border-green-800/80 rounded-xl px-3.5 py-2.5">
                 <span className="text-yellow-400 font-semibold">Also Serving: </span>
-                {extraAreasText} &amp; nearby cities across MP &amp; Odisha.
+                {extraAreasText} &amp; nearby cities across Madhya Pradesh.
               </p>
             )}
           </div>
@@ -238,7 +238,7 @@ export default function Footer() {
             </Link>
             <span>Privacy Policy</span>
             <span>Terms of Service</span>
-            <span className="text-green-300 font-medium">Madhya Pradesh &amp; Odisha</span>
+            <span className="text-green-300 font-medium">Madhya Pradesh</span>
           </div>
         </div>
       </div>
