@@ -80,7 +80,7 @@ export default function BlogList() {
         <title>Pest Control Blog &amp; Guides | {data.siteSettings.brandName}</title>
         <meta
           name="description"
-          content="Expert tips on termite prevention, cockroach gel treatment, rodent control, and commercial fumigation across Madhya Pradesh & Odisha."
+          content="Expert tips on termite prevention, cockroach gel treatment, rodent control, and commercial fumigation across Madhya Pradesh."
         />
       </Helmet>
 
@@ -324,7 +324,7 @@ export default function BlogList() {
               Need Immediate Pest Control Assistance?
             </h2>
             <p className="text-green-100 text-sm">
-              Book a free inspection in Madhya Pradesh or Odisha with our certified team.
+              Book a free inspection in Madhya Pradesh with our certified team.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

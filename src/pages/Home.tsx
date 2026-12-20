@@ -287,7 +287,7 @@ export default function Home() {
             ))}
           </div>
           <p className="text-center text-gray-500 mt-6 text-sm">
-            And all nearby cities in Madhya Pradesh &amp; Odisha. Call{" "}
+            And all nearby cities in Madhya Pradesh. Call{" "}
             <a
               href={`tel:${settings.phone}`}
               className="text-green-700 font-bold hover:underline"

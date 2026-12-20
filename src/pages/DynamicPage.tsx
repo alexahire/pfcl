@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle,
@@ -275,10 +275,10 @@ function InspectionFormBlock({
 export default function DynamicPage({ fixedSlug }: { fixedSlug?: string }) {
   const params = useParams();
   const slug = fixedSlug || params.slug || "";
-  const [searchParams] = useSearchParams();
   const { data, isAdminAuthenticated, isLoadingCloud } = useCms();
   const settings = data.siteSettings;
-  const allowPreview = isAdminAuthenticated || searchParams.get("preview") === "true";
+  // Draft preview is for logged-in admins only — no public ?preview bypass.
+  const allowPreview = isAdminAuthenticated;
 
   const page = data.pages.find(
     (p) => p.slug === slug && (p.status === "published" || allowPreview)
@@ -298,6 +298,10 @@ export default function DynamicPage({ fixedSlug }: { fixedSlug?: string }) {
   if (!page) {
     return (
       <div className="min-h-[65vh] flex items-center justify-center bg-slate-50 px-4">
+        <Helmet>
+          <title>Page Not Found | {settings.brandName}</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
         <div className="bg-white rounded-3xl p-10 text-center max-w-lg shadow-md border border-green-100">
           <div className="text-4xl font-black text-green-700 mb-2">404</div>
           <h1 className="text-2xl font-black text-gray-900 mb-3">Page Not Found</h1>
@@ -341,6 +345,9 @@ export default function DynamicPage({ fixedSlug }: { fixedSlug?: string }) {
         <title>{page.seoTitle || `${page.title} | ${settings.brandName}`}</title>
         <meta name="description" content={page.seoDescription} />
         {page.seoKeywords && <meta name="keywords" content={page.seoKeywords} />}
+        {page.status === "draft" && (
+          <meta name="robots" content="noindex, nofollow" />
+        )}
       </Helmet>
 
       {page.status === "draft" && (

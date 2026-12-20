@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -29,10 +29,10 @@ function formatDate(dateStr?: string) {
 
 export default function BlogPost() {
   const { slug = "" } = useParams();
-  const [searchParams] = useSearchParams();
   const { data, isAdminAuthenticated, isLoadingCloud } = useCms();
   const settings = data.siteSettings;
-  const allowPreview = isAdminAuthenticated || searchParams.get("preview") === "true";
+  // Draft preview is for logged-in admins only — no public ?preview bypass.
+  const allowPreview = isAdminAuthenticated;
 
   const post = data.posts.find(
     (p) => p.slug === slug && (p.status === "published" || allowPreview)
@@ -56,6 +56,10 @@ export default function BlogPost() {
   if (!post) {
     return (
       <div className="min-h-[65vh] flex items-center justify-center bg-slate-50 px-4">
+        <Helmet>
+          <title>Article Not Found | {settings.brandName}</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
         <div className="bg-white rounded-3xl p-10 text-center max-w-md shadow border border-gray-200">
           <h1 className="text-2xl font-black text-gray-900 mb-2">Article Not Found</h1>
           <p className="text-gray-600 text-sm mb-6">
@@ -84,6 +88,9 @@ export default function BlogPost() {
         <title>{post.seoTitle || `${post.title} | ${settings.brandName}`}</title>
         <meta name="description" content={post.seoDescription || post.excerpt} />
         {post.seoKeywords && <meta name="keywords" content={post.seoKeywords} />}
+        {post.status === "draft" && (
+          <meta name="robots" content="noindex, nofollow" />
+        )}
       </Helmet>
 
       {/* Draft Notice for Admin Preview */}
@@ -211,7 +218,7 @@ export default function BlogPost() {
               Government-authorized &amp; GeM-registered pest management specialists at{" "}
               <span className="font-semibold text-gray-800">{settings.brandName}</span>.
               Sharing field-tested termite, cockroach, rodent, and commercial fumigation
-              guides for homes and businesses across Madhya Pradesh &amp; Odisha.
+              guides for homes and businesses across Madhya Pradesh.
             </p>
           </div>
         </div>
@@ -230,7 +237,7 @@ export default function BlogPost() {
                 Need Professional Pest Control Today?
               </h2>
               <p className="text-green-100 text-sm">
-                Book a free inspection in Madhya Pradesh or Odisha with guaranteed results.
+                Book a free inspection in Madhya Pradesh with guaranteed results.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

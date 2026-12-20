@@ -263,7 +263,7 @@ export default function AdminPage() {
                     </div>
                     <p className="text-xs opacity-85 mt-0.5">
                       {cloudNeedsSeed
-                        ? "Your Supabase tables are ready but empty. Click 'Sync Initial Pages' once to push all MP/Odisha pages, drafts, blogs & Home content to the cloud."
+                        ? "Your Supabase tables are ready but empty. Click 'Sync Initial Pages' once to push all Madhya Pradesh pages, drafts, blogs & Home content to the cloud."
                         : "Every publish, edit, and image upload saves directly to PostgreSQL and is immediately visible to all visitors and Google."}
                     </p>
                     {syncError && (
@@ -318,7 +318,7 @@ export default function AdminPage() {
                 Welcome to PCFL Website Admin Panel
               </h1>
               <p className="text-sm text-gray-600">
-                Manage your Home Page content, MP &amp; Odisha location pages, draft pages, and blog articles from one place.
+                Manage your Home Page content, Madhya Pradesh location pages, draft pages, and blog articles from one place.
               </p>
             </div>
 
@@ -331,7 +331,7 @@ export default function AdminPage() {
                   {publishedPages.length}
                 </div>
                 <div className="text-xs text-gray-500 mt-1">
-                  MP (Dewas, Indore, Bhopal, Ujjain) &amp; Odisha cities
+                  Madhya Pradesh cities (Dewas, Indore, Bhopal, Ujjain, Shajapur)
                 </div>
               </div>
               <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
@@ -342,7 +342,7 @@ export default function AdminPage() {
                   {draftPages.length}
                 </div>
                 <div className="text-xs text-gray-500 mt-1">
-                  MP &amp; Odisha drafts ready to edit &amp; publish
+                  Madhya Pradesh draft pages ready to edit &amp; publish
                 </div>
               </div>
               <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
@@ -426,7 +426,7 @@ export default function AdminPage() {
                       Review Draft Pages
                     </div>
                     <div className="text-xs text-amber-800 mt-1">
-                      Edit &amp; publish MP &amp; Odisha draft pages
+                      Edit &amp; publish Madhya Pradesh draft pages
                     </div>
                   </button>
                   <button
