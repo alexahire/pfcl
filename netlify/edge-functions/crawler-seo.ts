@@ -59,7 +59,31 @@ function renderHtml(opts: {
 </html>`;
 }
 
+// PCFL serves Madhya Pradesh only — removed city pages return a real 404.
+const REMOVED_PATHS = new Set([
+  "/pest-control-bhubaneswar",
+  "/pest-control-cuttack",
+  "/pest-control-rourkela",
+  "/pest-control-puri",
+  "/pest-control-sambalpur",
+  "/pest-control-berhampur",
+]);
+
 export default async function handler(request: Request, context: { next: () => Promise<Response> }) {
+  const requestPath = new URL(request.url).pathname.replace(/\/$/, "") || "/";
+  if (REMOVED_PATHS.has(requestPath)) {
+    return new Response(
+      "<!doctype html><html><head><title>Page Not Found | PCFL Pest Control</title>" +
+        '<meta name="robots" content="noindex, nofollow" /></head>' +
+        "<body><h1>404 - Page Not Found</h1>" +
+        '<p>This page does not exist. <a href="/">Go to PCFL home</a></p></body></html>',
+      {
+        status: 404,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      }
+    );
+  }
+
   const ua = request.headers.get("user-agent") || "";
   if (!BOT_REGEX.test(ua)) {
     return context.next();
