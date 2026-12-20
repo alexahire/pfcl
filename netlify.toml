@@ -15,6 +15,43 @@
   status = 200
   force = true
 
+# Removed Odisha city pages (PCFL is Madhya Pradesh only): real 404s.
+[[redirects]]
+  from = "/pest-control-bhubaneswar"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pest-control-cuttack"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pest-control-rourkela"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pest-control-puri"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pest-control-sambalpur"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/pest-control-berhampur"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
