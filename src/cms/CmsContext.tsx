@@ -3,6 +3,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
@@ -133,9 +134,13 @@ export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [cloudNeedsSeed, setCloudNeedsSeed] = useState<boolean>(false);
   const [syncError, setSyncError] = useState<string | null>(null);
 
+  const hasLoadedCloudRef = useRef(false);
+
   const refreshFromCloud = useCallback(async () => {
     if (!isSupabaseConfigured) return;
-    setIsLoadingCloud(true);
+    // Only the first cloud load blocks public rendering (no stale seed
+    // flash). Later refreshes update in place without blanking the page.
+    if (!hasLoadedCloudRef.current) setIsLoadingCloud(true);
     const cloud = await fetchCloudCmsData();
     if (cloud) {
       setCloudNeedsSeed(cloud.isEmptyDb);
@@ -148,30 +153,29 @@ export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           siteSettings: cloud.siteSettings
             ? { ...INITIAL_CMS_DATA.siteSettings, ...cloud.siteSettings }
             : prev.siteSettings,
-          pages:
-            cloud.pages.length > 0
-              ? [
-                  ...cloud.pages,
-                  ...INITIAL_CMS_DATA.pages.filter(
-                    (sp) => !cloud.pages.some((cp) => cp.slug === sp.slug)
-                  ),
-                ]
-              : prev.pages,
-          posts:
-            cloud.posts.length > 0
-              ? [
-                  ...cloud.posts,
-                  ...INITIAL_CMS_DATA.posts.filter(
-                    (sp) => !cloud.posts.some((cp) => cp.slug === sp.slug)
-                  ),
-                ]
-              : prev.posts,
+          // Cloud is the source of truth once it has rows. Seed pages/posts
+          // must NOT be merged back in: that resurrected deleted/draft seed
+          // pages (e.g. removed city pages) on every load.
+          pages: cloud.pages.length > 0 ? cloud.pages : prev.pages,
+          posts: cloud.posts.length > 0 ? cloud.posts : prev.posts,
         }));
       }
       setSyncError(null);
     }
+    hasLoadedCloudRef.current = true;
     setIsLoadingCloud(false);
   }, []);
+
+  // Safety net: never block rendering forever if the cloud fetch hangs.
+  // After the timeout the (now MP-only, status-correct) seed is shown.
+  useEffect(() => {
+    if (!isLoadingCloud) return;
+    const timer = window.setTimeout(() => {
+      hasLoadedCloudRef.current = true;
+      setIsLoadingCloud(false);
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, [isLoadingCloud]);
 
   // Initialize Supabase Auth & fetch initial cloud data
   useEffect(() => {

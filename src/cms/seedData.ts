@@ -36,15 +36,12 @@ export const DEFAULT_SITE_SETTINGS: CmsSiteSettings = {
   email: "pcfl.pestcontrol@gmail.com",
   address: "57, Shreenath Residency, Gautam Nagar, Dewas, Madhya Pradesh, India",
   footerDescription:
-    "Government Authorized Pest Control Company providing safe, effective and affordable pest management solutions across Madhya Pradesh and Odisha.",
+    "Government Authorized Pest Control Company providing safe, effective and affordable pest management solutions across Madhya Pradesh.",
   areasServed: [
     "Dewas",
     "Indore",
     "Bhopal",
     "Ujjain",
-    "Bhubaneswar",
-    "Cuttack",
-    "Rourkela",
     "Sehore",
     "Harda",
     "Shajapur",
@@ -65,13 +62,13 @@ export const DEFAULT_HOME_PAGE: CmsHomePage = {
   seoTitle:
     "Best Pest Control Service in Dewas, Indore, Bhopal & Ujjain | Government Approved Company",
   seoDescription:
-    "Government approved pest control service in Dewas, Indore, Bhopal, Ujjain & Odisha. Termite treatment, rodent control, fumigation & commercial pest services. Call 7415200070 for free inspection.",
+    "Government approved pest control service in Dewas, Indore, Bhopal, Ujjain & Shajapur. Termite treatment, rodent control, fumigation & commercial pest services. Call 7415200070 for free inspection.",
   seoKeywords:
-    "pest control dewas, pest control indore, pest control bhopal, pest control ujjain, pest control bhubaneswar, termite treatment, fumigation service, government approved pest control",
+    "pest control dewas, pest control indore, pest control bhopal, pest control ujjain, pest control shajapur, termite treatment, fumigation service, government approved pest control",
   heroBadge: "Government Authorized Pest Control Company | GeM Registered",
   heroTitle: "Best Pest Control Service in Dewas, Indore, Bhopal & Ujjain",
   heroSubtitle:
-    "Safe, Effective & Lab-Tested Pest Control & Fumigation Services for Homes, Offices & Industries across Madhya Pradesh & Odisha. Same Day Service Available!",
+    "Safe, Effective & Lab-Tested Pest Control & Fumigation Services for Homes, Offices & Industries across Madhya Pradesh. Same Day Service Available!",
   heroImage: "/images/hero-bg.jpg",
   heroPrimaryCtaText: "Call Now – 7415200070",
   heroWhatsAppText: "WhatsApp Booking",
@@ -92,7 +89,7 @@ export const DEFAULT_HOME_PAGE: CmsHomePage = {
   aboutBadge: "Government Authorized Company",
   aboutTitle: "Trusted Pest Control Experts in Madhya Pradesh",
   aboutParagraph1:
-    "We are a professional and government authorized pest control company in Dewas, providing reliable pest management solutions in Indore, Bhopal, Ujjain, Bhubaneswar, Cuttack and nearby areas. Our expert technicians handle termite treatment, cockroach control, rodent control, mosquito control and fumigation services for residential, commercial and industrial properties.",
+    "We are a professional and government authorized pest control company in Dewas, providing reliable pest management solutions in Indore, Bhopal, Ujjain, Shajapur and nearby areas. Our expert technicians handle termite treatment, cockroach control, rodent control, mosquito control and fumigation services for residential, commercial and industrial properties.",
   aboutParagraph2:
     "With years of experience in the pest control industry, we use safe, lab-tested chemicals that are effective and safe for children and pets. Our mission is to deliver affordable pest control services with guaranteed customer satisfaction.",
   aboutHighlights: [
@@ -181,9 +178,9 @@ export const DEFAULT_HOME_PAGE: CmsHomePage = {
     link: s.link,
     linkText: "Read More",
   })),
-  areasTitle: "Areas We Serve in Madhya Pradesh & Odisha",
+  areasTitle: "Areas We Serve in Madhya Pradesh",
   areasSubtitle: "Professional pest control services available across major cities",
-  areasList: ["Dewas", "Indore", "Bhopal", "Ujjain", "Bhubaneswar", "Cuttack", "Rourkela", "Sehore"],
+  areasList: ["Dewas", "Indore", "Bhopal", "Ujjain", "Shajapur", "Sehore"],
   testimonialsBadge: "Customer Reviews & Ratings",
   testimonialsTitle: "Verified Google & Customer Reviews",
   testimonialsSubtitle:
@@ -210,20 +207,13 @@ export const DEFAULT_HOME_PAGE: CmsHomePage = {
       rating: 5,
       text: "Government approved company gives confidence. They fumigated our entire warehouse in one day. Great service at reasonable cost.",
     },
-    {
-      id: "rev-4",
-      name: "Subham Mohanty",
-      city: "Bhubaneswar",
-      rating: 5,
-      text: "Booked PCFL for post-construction termite treatment in Patia, Bhubaneswar. Punctual technicians, clean work, and transparent rates.",
-    },
   ],
   pricingTitle: "Affordable Pest Control Pricing",
   pricingDescription:
     "Pricing varies by service and area. Request a quotation for exact cost after inspection.",
   ctaTitle: "Book Your Free Pest Inspection Today!",
   ctaSubtitle:
-    "Call 7415200070 or WhatsApp Now for Instant Booking. Same Day Service Available in MP & Odisha.",
+    "Call 7415200070 or WhatsApp Now for Instant Booking. Same Day Service Available in Madhya Pradesh.",
   enableCockroachEffect: true,
 };
 
@@ -501,160 +491,6 @@ export const INITIAL_PAGES: CmsPage[] = [
     ],
   }),
 
-  // ── 3 Published Odisha Location Pages ──
-  createCityLocationPage({
-    id: "page-bhubaneswar",
-    city: "Bhubaneswar",
-    state: "Odisha",
-    slug: "pest-control-bhubaneswar",
-    status: "published",
-    navOrder: 5,
-    heroImage: "/images/slider/slider0.png",
-    splitImage: "/images/pests/residential-pest-control.png",
-    localities: ["Patia", "Saheed Nagar", "Khandagiri", "Jayadev Vihar", "Rasulgarh", "Nayapalli"],
-    headlineTag: "Smart City homes, apartments & IT offices.",
-    intro1:
-      "Bhubaneswar's humid coastal climate makes apartments, independent villas, and commercial buildings especially vulnerable to subterranean termites, kitchen cockroaches, and seasonal mosquitoes.",
-    intro2:
-      "PCFL Pest Control delivers government-authorized pest management across Patia, Saheed Nagar, Khandagiri, Jayadev Vihar, and Rasulgarh with long-lasting chemical barriers and zero-mess gel treatments.",
-    splitTitle: "Complete Home & Commercial Protection in Bhubaneswar",
-    splitBody:
-      "Whether you own a flat in Patia or manage a clinic, restaurant, or IT office in Saheed Nagar, our certified Bhubaneswar technicians deliver documented, warranty-backed service.",
-    splitBullets: [
-      "GeM Portal Registered & Government Authorized Vendor",
-      "Specialized humid-climate anti-termite drill-fill-seal treatment",
-      "Odorless cockroach gel treatment safe for kitchens",
-      "Annual Maintenance Contracts (AMC) for societies & offices",
-    ],
-  }),
-  createCityLocationPage({
-    id: "page-cuttack",
-    city: "Cuttack",
-    state: "Odisha",
-    slug: "pest-control-cuttack",
-    status: "published",
-    navOrder: 6,
-    heroImage: "/images/slider/slider1.png",
-    splitImage: "/images/pests/commercial-pest-control.png",
-    localities: ["Badambadi", "CDA Sectors", "College Square", "Link Road", "Chauliaganj", "Malgodown"],
-    headlineTag: "Residential colonies, markets & Malgodown warehouses.",
-    intro1:
-      "From heritage homes in College Square and modern residences in CDA Sectors to busy commercial godowns in Malgodown, Cuttack requires strong protection against rodents, termites, and stored-grain pests.",
-    intro2:
-      "Our Cuttack pest control team uses precision rodent baiting, warehouse fumigation, and residential anti-termite treatment tailored to Silver City properties.",
-    splitTitle: "Residential & Warehouse Pest Solutions for Cuttack",
-    splitBody:
-      "PCFL provides both household hygiene packages and certified commercial fumigation for traders, hospitals, schools, and logistics hubs in Cuttack.",
-    splitBullets: [
-      "Dedicated warehouse & godown fumigation in Malgodown & Jagatpur",
-      "Termite protection for older & newly constructed houses",
-      "Safe mosquito & fly control for schools and nursing homes",
-      "Transparent pricing with free site survey",
-    ],
-  }),
-  createCityLocationPage({
-    id: "page-rourkela",
-    city: "Rourkela",
-    state: "Odisha",
-    slug: "pest-control-rourkela",
-    status: "published",
-    navOrder: 7,
-    heroImage: "/images/slider/slider5.png",
-    splitImage: "/images/pests/industrial-pest-control.png",
-    localities: ["Civil Township", "Chhend Colony", "Koel Nagar", "Sector Areas", "Panposh", "Udit Nagar"],
-    headlineTag: "Steel City homes, townships & industrial plants.",
-    intro1:
-      "Rourkela combines dense residential townships with heavy industrial zones, creating demand for both family-safe home pest control and strict industrial pest compliance.",
-    intro2:
-      "PCFL Pest Control serves Civil Township, Chhend Colony, Koel Nagar, Udit Nagar, and industrial estates with certified technicians and modern equipment.",
-    splitTitle: "Trusted Industrial & Township Pest Control in Rourkela",
-    splitBody:
-      "From quarterly cockroach and bed bug treatments in residential quarters to large-scale rodent and fumigation programs in factories, PCFL delivers reliable results.",
-    splitBullets: [
-      "Industrial & factory pest audits with compliance documentation",
-      "Bed bug & woodborer treatment for residential quarters",
-      "Mosquito fogging for gated colonies and campuses",
-      "Quick technician dispatch across Rourkela",
-    ],
-  }),
-
-  // ── 3 Draft Odisha Location Pages ──
-  createCityLocationPage({
-    id: "page-puri",
-    city: "Puri",
-    state: "Odisha",
-    slug: "pest-control-puri",
-    status: "draft",
-    navOrder: 8,
-    heroImage: "/images/slider/slider2.png",
-    splitImage: "/images/pests/bedbug.png",
-    localities: ["Grand Road", "Chakra Tirtha Road", "Marine Drive", "Baliapanda", "Station Road"],
-    headlineTag: "Hotels, resorts, guesthouses & coastal homes.",
-    intro1:
-      "Puri's coastal humidity and thriving hospitality sector make regular bed bug, cockroach, and termite protection essential for hotels, resorts, dharamshalas, and homes.",
-    intro2:
-      "PCFL offers discreet, odorless hospitality pest management designed so hotel rooms and kitchens remain guest-ready without disruption.",
-    splitTitle: "Hospitality-Grade Pest Control for Puri Hotels & Homes",
-    splitBody:
-      "Protect guest ratings and coastal properties with scheduled bed bug eradication, kitchen gel baiting, and salt-air resistant termite treatments.",
-    splitBullets: [
-      "Rapid-turnaround bed bug & cockroach control for hotels",
-      "Discreet service schedules for resorts & restaurants",
-      "Termite protection for coastal wooden interiors",
-      "Free property inspection & custom AMC plans",
-    ],
-  }),
-  createCityLocationPage({
-    id: "page-sambalpur",
-    city: "Sambalpur",
-    state: "Odisha",
-    slug: "pest-control-sambalpur",
-    status: "draft",
-    navOrder: 9,
-    heroImage: "/images/slider/slider4.png",
-    splitImage: "/images/pests/commercialPest.png",
-    localities: ["Ainthapali", "Dhanupali", "Burla", "Khetrajpur", "Modipara"],
-    headlineTag: "Western Odisha homes, rice mills & educational campuses.",
-    intro1:
-      "In Sambalpur and Burla, residential colonies, educational institutions, and agro-trading godowns face seasonal termite swarming, rodents, and stored-product insects.",
-    intro2:
-      "PCFL Pest Control provides safe household treatments and certified godown fumigation across Ainthapali, Khetrajpur, and Burla.",
-    splitTitle: "Complete Pest Management in Sambalpur & Burla",
-    splitBody:
-      "Whether protecting family homes from termites or securing commercial storage from rodents, our certified team uses proven, WHO-approved techniques.",
-    splitBullets: [
-      "Campus & hostel pest management for Burla & Sambalpur",
-      "Rodent & grain-pest fumigation for warehouses",
-      "Pre-monsoon anti-termite soil & wood barrier",
-      "Affordable single-visit & annual plans",
-    ],
-  }),
-  createCityLocationPage({
-    id: "page-berhampur",
-    city: "Berhampur",
-    state: "Odisha",
-    slug: "pest-control-berhampur",
-    status: "draft",
-    navOrder: 10,
-    heroImage: "/images/pests/general-pest.png",
-    splitImage: "/images/pests/mosquito.png",
-    localities: ["Gandhi Nagar", "Bramhapur Town", "Gosaninuagaon", "Ambapua", "Court Peta"],
-    headlineTag: "Homes, clinics, retail markets & commercial spaces.",
-    intro1:
-      "Berhampur (Brahmapur) homes and commercial markets require year-round defense against mosquitoes, cockroaches, ants, and structural termites.",
-    intro2:
-      "PCFL Pest Control brings lab-tested, kid-safe pest control solutions with same-day response and transparent pricing across South Odisha.",
-    splitTitle: "Safe, Certified Pest Protection in Berhampur",
-    splitBody:
-      "Our trained technicians inspect every entry point, apply targeted low-odor treatments, and provide preventive guidance to keep pests away long-term.",
-    splitBullets: [
-      "Dengue & malaria mosquito fogging & larvicidal treatment",
-      "Kitchen-safe cockroach and ant gel solutions",
-      "Guaranteed termite treatment with follow-up checks",
-      "Licensed, insured & government-authorized team",
-    ],
-  }),
-
   // ── 8 New MP Location Pages (Created in Draft — No Duplicates of Dewas/Indore/Bhopal/Ujjain) ──
   createCityLocationPage({
     id: "page-pithampur",
@@ -786,8 +622,8 @@ export const INITIAL_PAGES: CmsPage[] = [
     city: "Shajapur",
     state: "Madhya Pradesh",
     slug: "pest-control-shajapur",
-    status: "draft",
-    navOrder: 16,
+    status: "published",
+    navOrder: 5,
     heroImage: "/images/pests/residential-pest-control.png",
     splitImage: "/images/pests/cockroach.png",
     localities: ["AB Road", "Mahupura", "Nai Sadak", "Lalghati", "Maksi"],
@@ -881,7 +717,7 @@ export const INITIAL_BLOG_POSTS: CmsBlogPost[] = [
       {
         id: "b1-1",
         heading: "Why Termites Are Called Silent Destroyers",
-        body: "Subterranean termites work from inside wooden door frames, modular kitchens, and wall foundations — causing lakhs of rupees in structural damage before visible cracks appear. Across Madhya Pradesh and Odisha, humid monsoon weather accelerates colony growth.",
+        body: "Subterranean termites work from inside wooden door frames, modular kitchens, and wall foundations — causing lakhs of rupees in structural damage before visible cracks appear. Across Madhya Pradesh, humid monsoon weather accelerates colony growth.",
       },
       {
         id: "b1-2",
@@ -957,7 +793,7 @@ export const INITIAL_BLOG_POSTS: CmsBlogPost[] = [
       {
         id: "b3-1",
         heading: "Why Scheduled Commercial Audits Matter",
-        body: "For warehouses, food processing plants, hospitals, and pharma units in Dewas, Indore, Bhopal, Cuttack, and Rourkela, a single pest sighting can cause stock contamination and failed regulatory audits.",
+        body: "For warehouses, food processing plants, hospitals, and pharma units in Dewas, Indore, Bhopal and Shajapur, a single pest sighting can cause stock contamination and failed regulatory audits.",
       },
       {
         id: "b3-2",
