@@ -13,7 +13,7 @@ import Footer from "./components/Footer";
 import FloatingButtons from "./components/FloatingButtons";
 import GoogleMapStrip from "./components/GoogleMapStrip";
 import ScrollToTop from "./components/ScrollToTop";
-import { CmsProvider } from "./cms/CmsContext";
+import { CmsProvider, useCms } from "./cms/CmsContext";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -26,7 +26,21 @@ import AdminPage from "./pages/AdminPage";
 
 const AppShell: React.FC = () => {
   const location = useLocation();
+  const { isLoadingCloud } = useCms();
   const isAdminRoute = location.pathname.startsWith("/admin");
+
+  // Do not render public pages from seed/default data before the first
+  // Supabase fetch resolves — that flash is what crawlers indexed.
+  if (isLoadingCloud && !isAdminRoute) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="text-center">
+          <div className="w-10 h-10 border-4 border-green-700 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-sm font-semibold text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (isAdminRoute) {
     return (
